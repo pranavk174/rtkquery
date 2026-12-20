@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useState } from "react";
 import RenderFiles from "./Folder";
+import { findSources } from "@/lib/utils";
 interface folder {
   name: string;
   type: string;
@@ -82,7 +83,7 @@ const Manager = () => {
     //   source,
     // };
 
-    const folder = findSource(source, file, payload);
+    const folder = findSources(source, file, payload);
 
     setFile(folder);
     console.log("triggered...", folder);

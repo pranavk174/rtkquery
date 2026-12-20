@@ -35,8 +35,12 @@ const RenderFiles = memo(
               key={f.id}
               onClick={(e) => {
                 // e.preventDefault();
+
                 e.stopPropagation();
                 console.log("clickedddd.");
+                if (f.type === "file") {
+                  return;
+                }
                 if (open === f.id) {
                   setOpen(null);
                 } else {
@@ -44,7 +48,6 @@ const RenderFiles = memo(
                 }
               }}
               className=" dark:border-l-3  border-red-400"
-
             >
               <li
                 // onDoubleClick={() => f.id && addFiles(f.id, payload)}
@@ -52,36 +55,60 @@ const RenderFiles = memo(
               >
                 <div className="flex  justify-between">
                   <button className="cursor-pointer flex gap-1 items-center ">
-                    <span className={`mt-[5px] transition-transform text-red-400 duration-500 ${open === f.id ? 'rotate-90' : 'rotate-0'}`}><svg className="w-2 h-2 text-gray-300 hober:text-gray-800 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 8 14">
-                      <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 13 5.7-5.326a.909.909 0 0 0 0-1.348L1 1" />
-                    </svg></span>  <span className="text-gray-400"> {f.name}</span>
+                    <span
+                      className={`mt-[5px] ${f.type === "file" ? "hidden" : ""} transition-transform text-red-400 duration-500 ${open === f.id ? "rotate-90" : "rotate-0"}`}
+                    >
+                      <svg
+                        className="w-2 h-2 text-gray-300 hober:text-gray-800 "
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 8 14"
+                      >
+                        <path
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="m1 13 5.7-5.326a.909.909 0 0 0 0-1.348L1 1"
+                        />
+                      </svg>
+                    </span>{" "}
+                    <span className="text-gray-400">
+                      {" "}
+                      {f.name} {f.type}
+                    </span>
                   </button>
-                  <div className="max-w-[60px] w-full flex justify-between">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
+                  {f.type === "folder" && (
+                    <div className="max-w-[60px] w-full flex justify-between">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
 
-                        if (f.id) {
-                          setShowInput({ id: f.id, type: "file" });
-                        }
-                      }}
-                      className="cursor-pointer text-[12px] text-black hover:bg-green-400"
-                    >
-                      <span>+📄</span>
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
+                          if (f.id) {
+                            setShowInput({ id: f.id, type: "file" });
+                          }
+                        }}
+                        className="cursor-pointer text-[12px] text-black hover:bg-green-400"
+                      >
+                        <span>+📄</span>
+                      </button>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
 
-                        if (f.id) {
-                          setShowInput({ id: f.id, type: "folder" });
-                        }
-                      }}
-                      className="cursor-pointer text-[12px]  hover:bg-red-400"
-                    >
-                      <span className="text-gray-800 hover:text-white">+📁</span>
-                    </button>
-                  </div>
+                          if (f.id) {
+                            setShowInput({ id: f.id, type: "folder" });
+                          }
+                        }}
+                        className="cursor-pointer text-[12px]  hover:bg-red-400"
+                      >
+                        <span className="text-gray-800 hover:text-white">
+                          +📁
+                        </span>
+                      </button>
+                    </div>
+                  )}
                 </div>
               </li>
               <div
@@ -113,7 +140,7 @@ const RenderFiles = memo(
                     id={`folder-name-${f.id}`}
                     // onMouseLeave={() => setShowInput(null)}
                     onKeyDown={(e) => {
-                      e.stopPropagation()
+                      e.stopPropagation();
                       // e.preventDefault()
                       if (e.key === "Enter") {
                         const payloads = {
